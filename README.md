@@ -27,8 +27,8 @@ this app is where you drag the picture until it reads right.
 
 ## Run
 
-**Live demo: <https://mycr0ft.github.io/diagramboxes-flow/>** (deployed on
-every push to `main` via the `deploy-pages` workflow).
+**Live demo: <https://mycr0ft.github.io/diagramboxes-flow/>** (served from the
+committed `docs/` build; refresh it by rebuilding and committing `docs/`).
 
 ```
 npm install
