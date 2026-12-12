@@ -113,8 +113,14 @@ function SysmlNode({ data, id }) {
     {(el.ports || []).map(p => (
       <Handle key={p.label} id={p.label}
         type={p.direction === 'out' ? 'source' : 'target'} position={POS[p.side] || Position.Top}
-        style={{ width: 9, height: 9, background: pal.border, border: '1.4px solid #0d121c',
-          ...(HANDLE_IN[p.side] ? HANDLE_IN[p.side](p) : {}) }}
+        className="port-tab"
+        style={{
+          background: pal.border, border: '1.4px solid #0d121c',
+          ...((p.side === 'left' || p.side === 'right')
+            ? { width: 8, height: 12 }   // tab on a vertical edge
+            : { width: 12, height: 8 }),  // tab on a horizontal edge
+          ...(HANDLE_IN[p.side] ? HANDLE_IN[p.side](p) : {}),
+        }}
         isConnectable={false} />
     ))}
   </React.Fragment>;
